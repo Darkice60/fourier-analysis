@@ -219,3 +219,5 @@ __marimo__/
 
 # Vscode settings
 .vscode/
+
+.python_files/user_message_signal.txt
