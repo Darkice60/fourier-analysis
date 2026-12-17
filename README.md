@@ -26,7 +26,15 @@ The actual simulated communication process occurs as follows:
 5. The individual waveforms of each bit are appended to a list representing the signal.
 6. The signal is written to a text file, with each sample stored on a separate line. The file acts as the medium of communication.
 
-## Receiving
+### Receiving
+
+7. The receiver reads the signal file and adds all of the numerical samples to a large list.
+8. The signal is divided into chunks representing actual transmitted bits. The chunks are determined by the sample rate and time per bit specified, yielding the samples per bit.
+9. The Fast Fourier Transform is applied to each chunk. The magnitudes of the selected frequency bins are compared to determine which frequency was transmitted.
+    - If the magnitude at index 4 (corresponding to 40 Hz) is greater than the magnitude at index 8 (corresponding to 80 Hz), the bit is identified as a 0 and appended to a list.
+    - Otherwise, the bit is identified as a 1 and appended to a list.
+10. The bits are then grouped into bytes.
+11. The bytes are then decoded using .decode("utf-8"), and the original message is recovered.
 
 ## Mathematics
 
