@@ -38,7 +38,34 @@ The actual simulated communication process occurs as follows:
 
 ## Mathematics
 
-To be added.
+### Continuous Fourier Transform (CFT)
+
+The Continuous Fourier Transform represents a continuous-time signal in the frequency domain. It decomposes a signal into its constituent frequencies using complex exponentials.
+
+The Fourier Transform is defined as:
+
+$$
+X(f)=\int_{-\infty}^{\infty}x(t)e^{-j2\pi ft},dt
+$$
+
+Where:
+
+$x(t)$ is the signal in the time domain.
+
+$X(f)$ is its frequency-domain representation.
+
+$f$ is the frequency being evaluated.
+
+$j$ is the imaginary unit.
+
+Since a computer cannot evaluate a continuous integral directly, the implementation approximates it using a finite Riemann sum:
+
+$$
+X(f)\approx\Delta t\sum_{n=0}^{N-1}
+x(t_n)e^{-j2\pi ft_n}
+$$
+
+Here, $\Delta t$ is the sampling interval and $t_n$ represents the time of each sample.
 
 # Dependencies
 
