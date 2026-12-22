@@ -67,6 +67,34 @@ $$
 
 Here, $\Delta t$ is the sampling interval and $t_n$ represents the time of each sample.
 
+### 2. Discrete Fourier Transform (DFT)
+
+The Discrete Fourier Transform operates on a finite sequence of discrete samples. Unlike the CFT, it evaluates the frequency-domain representation at a finite set of discrete frequency bins.
+
+The DFT is defined as:
+
+$$
+X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N}
+$$
+
+Where:
+
+$x[n]$ is the input sequence.
+
+$X[k]$ is the complex coefficient at frequency bin $k$.
+
+$N$ is the number of input samples.
+
+$n$ and $k$ are the time-domain and frequency-domain indices, respectively.
+
+For a signal sampled at frequency $f_{s}$, the frequency corresponding to bin $k$ is:
+
+$$
+f_k=\frac{kf_s}{N}
+$$
+
+The magnitude of a coefficient, $|X[k]|$ represents the strength of that frequency component in the discrete signal.
+
 # Dependencies
 
 - Python 3
