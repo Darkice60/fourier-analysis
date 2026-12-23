@@ -95,6 +95,42 @@ $$
 
 The magnitude of a coefficient, $|X[k]|$ represents the strength of that frequency component in the discrete signal.
 
+### 3. Fast Fourier Transform (FFT)
+
+The Fast Fourier Transform is an algorithm for efficiently computing the DFT. This project implements the radix-2 Decimation-in-Time Cooley–Tukey algorithm.
+
+The input sequence is recursively separated into even indexed and odd indexed samples. Their respective Fourier Transforms are then combined using complex twiddle factors.
+
+The twiddle factor is defined as:
+
+$$
+W_N^k=e^{-j2\pi k/N}
+$$
+
+Let $E[k]$ and $O[k]$ represent the Fourier Transform coefficients of the even and odd indexed subsequences. The resulting coefficients are calculated using:
+
+$$
+X[k]=E[k]+W_N^kO[k]
+$$
+
+$$
+X[k+N/2]=E[k]-W_N^kO[k]
+$$
+
+This recursive decomposition reduces the computational complexity from:
+
+$$
+O(N^2)\quad\text{(DFT)}
+$$
+
+to:
+
+$$
+O(N\log_2 N)\quad\text{(radix-2 FFT)}
+$$
+
+The radix-2 implementation operates on input sequences whose lengths are powers of two.
+
 # Dependencies
 
 - Python 3
