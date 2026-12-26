@@ -131,6 +131,45 @@ $$
 
 The radix-2 implementation operates on input sequences whose lengths are powers of two.
 
+### 4. Frequency-Shift Keying (FSK)
+
+Frequency-Shift Keying is a digital modulation technique in which information is represented by changing the frequency of a carrier signal.
+
+In this implementation, two frequencies are used to represent binary data:
+
+$$
+f_b=
+\begin{cases}
+40\text{ Hz}, & b=0
+\\\\
+80\text{ Hz}, & b=1
+\end{cases}
+$$
+
+Each bit is represented by a sampled sinusoidal waveform:
+
+$$
+s_b[n]=\sin\left(2\pi f_b\frac{n}{f_s}\right)
+$$
+
+Where:
+
+$f_{b}$ is the frequency assigned to the bit.
+
+$f_{s}$ is the sampling frequency.
+
+$n$ is the sample index within the bit.
+
+The number of samples used to represent each bit is:
+
+$$
+N_b=\operatorname{int}(T_bf_s)
+$$
+
+Where $T_b$ is the duration of one bit.
+
+The resulting individual waveforms are concatenated to form the transmitted signal.
+
 # Dependencies
 
 - Python 3
